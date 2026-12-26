@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: storysphere-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/storysphere}
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+storysphere:
+  seed:
+    # Demo accounts share a public password; set false outside demos.
+    demo-data: ${STORYSPHERE_SEED_DEMO_DATA:true}
+  cors:
+    allowed-origins: ${STORYSPHERE_CORS_ORIGINS:http://localhost:5173,http://localhost:4173}
+  security:
+    jwt:
+      # Override via STORYSPHERE_JWT_SECRET in production (min 32 characters).
+      secret: ${STORYSPHERE_JWT_SECRET:StorySphereDevSecretKeyMustBeAtLeast32Chars!}
+      expiration-ms: ${STORYSPHERE_JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    root: INFO
+    com.storysphere: INFO

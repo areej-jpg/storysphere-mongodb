@@ -1,0 +1,9 @@
+# Local development profile — MongoDB.
+spring:
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/storysphere}
+
+logging:
+  level:
+    com.storysphere: DEBUG

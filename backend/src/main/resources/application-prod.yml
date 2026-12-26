@@ -1,0 +1,38 @@
+# Production profile — MongoDB via environment variables. No default secrets.
+# Required:
+#   SPRING_DATA_MONGODB_URI
+#   STORYSPHERE_JWT_SECRET  (min 32 chars, not the dev default)
+#   STORYSPHERE_CORS_ORIGINS (comma-separated frontend origins)
+#
+# Activate: SPRING_PROFILES_ACTIVE=prod
+
+spring:
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI}
+
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain,application/javascript,text/css
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+storysphere:
+  cors:
+    allowed-origins: ${STORYSPHERE_CORS_ORIGINS}
+  security:
+    jwt:
+      secret: ${STORYSPHERE_JWT_SECRET}
+      expiration-ms: ${STORYSPHERE_JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    root: WARN
+    com.storysphere: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
